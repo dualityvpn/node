@@ -1,0 +1,15 @@
+# Copy to inventory.yml (git-ignored) and fill in.
+vpn_nodes:
+  hosts:
+    node1:
+      # terraform output -raw address
+      ansible_host: 192.0.2.10
+  vars:
+    ansible_user: root
+    ansible_python_interpreter: /usr/bin/python3
+
+    # Accounts the users role creates: a home, the key in authorized_keys, sudo without a
+    # password. Use your own names and public keys.
+    admin_users:
+      - name: alice
+        ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleExampleExampleExampleExampleExample alice@example.com"

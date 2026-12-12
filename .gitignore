@@ -1,0 +1,17 @@
+# Binaries
+/gateway
+/vpn-node
+*.test
+*.out
+
+# Editors
+.idea/
+.vscode/
+
+# A local run of examples/: Terraform state and variables, the Ansible inventory
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+examples/*/ansible/inventory.yml

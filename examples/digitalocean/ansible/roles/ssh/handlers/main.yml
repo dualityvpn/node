@@ -1,0 +1,3 @@
+---
+- name: Reload ssh
+  shell: systemctl reload ssh 2>/dev/null || systemctl reload sshd

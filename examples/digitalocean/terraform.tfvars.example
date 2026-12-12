@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in. The DigitalOcean token is not here: export
+# DIGITALOCEAN_TOKEN in your shell.
+
+region = "fra1"
+size   = "s-1vcpu-1gb"
+
+# IDs or fingerprints of SSH keys in your DigitalOcean account (doctl compute ssh-key list).
+ssh_keys = ["00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff"]
+
+domain     = "node1.example.com"
+acme_email = "admin@example.com"
+
+# The commit of this repository your checkout is at (git rev-parse HEAD), or a tag.
+node_ref = "0000000000000000000000000000000000000000"

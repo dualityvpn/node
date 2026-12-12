@@ -1,0 +1,11 @@
+---
+# After the server exists: personal accounts with SSH keys and sudo, then SSH with keys only.
+# The ssh role stops on a server where root has no authorized key, so it cannot lock you out.
+- name: Accounts and SSH of a node
+  hosts: vpn_nodes
+  become: true
+  gather_facts: false
+
+  roles:
+    - users
+    - ssh

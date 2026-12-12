@@ -1,0 +1,34 @@
+---
+# Tasks for configuring users
+
+- name: Create users
+  user:
+    name: "{{ item.name }}"
+    state: present
+    create_home: yes
+    shell: /bin/bash
+  loop: "{{ users | default(admin_users) }}"
+  
+- name: Create .ssh directories
+  file:
+    path: "/home/{{ item.name }}/.ssh"
+    state: directory
+    mode: '0700'
+    owner: "{{ item.name }}"
+    group: "{{ item.name }}"
+  loop: "{{ users | default(admin_users) }}"
+  
+- name: Add SSH authorized keys
+  authorized_key:
+    user: "{{ item.name }}"
+    state: present
+    key: "{{ item.ssh_key }}"
+  loop: "{{ users | default(admin_users) }}"
+  
+- name: Add users to sudoers with NOPASSWD
+  lineinfile:
+    path: /etc/sudoers
+    line: "{{ item.name }} ALL=(ALL) NOPASSWD: ALL"
+    state: present
+    validate: 'visudo -cf %s'
+  loop: "{{ users | default(admin_users) }}" 

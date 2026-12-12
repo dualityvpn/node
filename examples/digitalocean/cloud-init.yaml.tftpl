@@ -1,0 +1,72 @@
+#cloud-config
+# Rendered by main.tf. The files under write_files are the published deploy/ files of this
+# repository with the node's domain and paths filled in.
+package_update: true
+package_upgrade: true
+packages:
+  - ca-certificates
+  - curl
+  - unzip
+  - git
+  - golang-go
+  - nginx
+  - certbot
+  - apache2-utils
+
+ssh_pwauth: false
+
+${yamlencode({ write_files = write_files })}
+runcmd:
+  - systemctl reload ssh || systemctl reload sshd
+  - sysctl -p /etc/sysctl.d/99-vpn-node.conf
+  # Webroot of the ACME challenge
+  - mkdir -p /var/www/${domain}/html/.well-known/acme-challenge
+  - chown -R www-data:www-data /var/www/${domain}
+  # Service accounts. nginx opens the gateway's socket through the vpn-node group.
+  - useradd --system --no-create-home --shell /usr/sbin/nologin vpn-node
+  - useradd --system --no-create-home --shell /usr/sbin/nologin xray
+  - usermod -aG vpn-node www-data
+  # Throwaway certificate of the default server
+  - openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=localhost" -keyout /etc/nginx/default-server.key -out /etc/nginx/default-server.crt
+  - chmod 600 /etc/nginx/default-server.key
+  # HTTP only until the certificate is there, then the HTTPS site. certbot is retried for about
+  # five minutes: the reserved IP is assigned to the droplet after it is created.
+  - nginx -t && systemctl restart nginx
+  - |
+    for delay in 0 30 60 90 120; do
+      sleep $delay
+      if certbot certonly --webroot -w /var/www/${domain}/html -d ${domain} --agree-tos --non-interactive ${certbot_contact}; then
+        rm -f /etc/nginx/conf.d/${domain}-http.conf
+        cp /opt/vpn-node/nginx-https.conf /etc/nginx/conf.d/${domain}.conf
+        nginx -t && systemctl reload nginx
+        break
+      fi
+    done
+  # Password of the gateway API (user "admin")
+  - echo "${basic_auth_password}" | htpasswd -ci /etc/nginx/.htpasswd admin
+  - chown www-data:www-data /etc/nginx/.htpasswd
+  - chmod 640 /etc/nginx/.htpasswd
+  # Xray, with the installer pinned to a commit
+  - bash -c "$(curl -fsSL https://raw.githubusercontent.com/XTLS/Xray-install/31d07cc8e084c16f0fa1555436127fb4b48f8aa8/install-release.sh)" @ install -u xray
+  # The gateway, built from the node repository at a fixed ref. The Go toolchain named here is
+  # downloaded by the go command and checked against the Go checksum database; the modules are
+  # checked against go.sum. runcmd is one shell script: the subshell keeps cd and the variables
+  # to this step.
+  - |
+    (
+      export HOME=/root GOTOOLCHAIN=${go_toolchain} CGO_ENABLED=0
+      git init -q /root/node && cd /root/node &&
+        git fetch -q --depth 1 ${node_repository} ${node_ref} &&
+        git checkout -q FETCH_HEAD &&
+        go build -trimpath -o /opt/vpn-node/vpn-node ./cmd/gateway
+    ) || echo "ERROR: the gateway was not built"
+    rm -rf /root/node /root/go /root/.cache/go-build
+  # The gateway owns the Xray configuration; Xray reads it through its group. The setgid bit
+  # keeps the group when the gateway replaces the file.
+  - chown -R vpn-node:xray /usr/local/etc/xray
+  - chmod 2750 /usr/local/etc/xray
+  - chmod 640 /usr/local/etc/xray/config.json
+  - systemctl daemon-reload
+  - systemctl enable vpn-node.service xray.service vpn-node-restart.path
+  - systemctl restart xray.service
+  - systemctl start vpn-node.service vpn-node-restart.path

@@ -1,0 +1,42 @@
+[Unit]
+Description=VPN Node API Gateway
+After=network.target
+
+[Service]
+Type=simple
+User=vpn-node
+Group=vpn-node
+WorkingDirectory=/opt/vpn-node
+ExecStart=/opt/vpn-node/vpn-node --config=/opt/vpn-node/config/config.yaml
+Restart=on-failure
+RestartSec=5
+
+# The socket and the restart trigger live in /run/vpn-node.
+RuntimeDirectory=vpn-node
+RuntimeDirectoryMode=0750
+UMask=0027
+
+# The gateway writes one file: the Xray configuration.
+ProtectSystem=strict
+ReadWritePaths=/usr/local/etc/xray
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+server:
+  socket: "/run/vpn-node/gateway.sock"
+
+grpc:
+  user_service_address: "127.0.0.1:5009"
+
+restart:
+  trigger_path: "/run/vpn-node/restart"

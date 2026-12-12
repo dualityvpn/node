@@ -1,0 +1,6 @@
+[Unit]
+Description=Restart Xray and nginx on request of the VPN node gateway
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart xray nginx

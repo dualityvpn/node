@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch for a restart request from the VPN node gateway
+
+[Path]
+PathChanged=/run/vpn-node/restart
+
+[Install]
+WantedBy=multi-user.target

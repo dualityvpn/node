@@ -1,0 +1,47 @@
+---
+# SSH accepts keys only: no password, no keyboard-interactive, root by key.
+
+- name: Read root's authorized keys
+  command: grep -cvE '^\s*(#|$)' /root/.ssh/authorized_keys
+  register: root_keys
+  changed_when: false
+  failed_when: false
+
+- name: Stop when nobody could log in afterwards
+  assert:
+    that: (root_keys.stdout | default('0') | int) > 0
+    fail_msg: "root has no authorized key on {{ inventory_hostname }}; switching the password off would lock the server"
+
+# sshd takes the first value it reads; the 00- prefix puts this file before the image's own
+# (50-cloud-init.conf on some providers turns the password back on).
+- name: Write the keys-only drop-in
+  copy:
+    dest: /etc/ssh/sshd_config.d/00-keys-only.conf
+    owner: root
+    group: root
+    mode: '0644'
+    src: 00-keys-only.conf
+    validate: 'sshd -t -f %s'
+  notify: Reload ssh
+
+- name: Make sure sshd reads the drop-in directory
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    line: 'Include /etc/ssh/sshd_config.d/*.conf'
+    insertbefore: BOF
+    state: present
+    validate: 'sshd -t -f %s'
+  notify: Reload ssh
+
+- name: Apply now
+  meta: flush_handlers
+
+- name: Read the effective setting
+  command: sshd -T
+  register: effective
+  changed_when: false
+
+- name: Check that the password is off
+  assert:
+    that: "'passwordauthentication no' in effective.stdout"
+    fail_msg: "sshd on {{ inventory_hostname }} still accepts a password"
