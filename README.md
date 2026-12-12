@@ -41,7 +41,7 @@ A node works behind any backend that can send HTTP requests.
 | Users survive an Xray restart | the client list is kept in the Trojan inbound of the Xray configuration file; it is written to a temporary file, synced and renamed over the original (`internal/xray/clients.go`) |
 | Traffic accounting | per-user and per-inbound byte counters read from the Xray `StatsService`, optionally reset on read (`internal/gateway/stats.go`) |
 | Restart | `POST /api/v1/system/restart` writes to a file that a systemd path unit watches; the unit restarts Xray and nginx as root and the gateway waits for Xray to come back (`internal/gateway/system.go`, `deploy/systemd/`) |
-| Outbound rules | loopback, private, link-local and multicast ranges and BitTorrent go to a blackhole; everything else leaves directly (`deploy/xray/config.json`: `routing`) |
+| Outbound rules | Connections to loopback, private, link-local and multicast addresses, and BitTorrent, are dropped. Everything else goes out to the internet from the server's own IP (`deploy/xray/config.json`: `routing`) |
 | No reply to scans | a TLS request without the server's name gets a throwaway certificate and a closed connection (`return 444`); so does any path other than the tunnel and API paths |
 | Gateway isolation | Unix socket with mode 660, own system user, empty capability set, file system read-only except the Xray configuration directory and `/run/vpn-node` (`deploy/systemd/vpn-node.service`) |
 | Logs | No access log and no DNS log; see [Privacy and security facts](#privacy-and-security-facts) |
