@@ -12,12 +12,12 @@ one Xray instance, with the Xray, nginx, systemd and sysctl files of a node.
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
 
 <sub>The apps that use it</sub><br>
-<a href="https://apps.apple.com/app/id6752567973"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" height="40"></a>
-<a href="https://dualityvpn.io/download"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"></a>
+<a href="https://apps.apple.com/app/apple-store/id6752567973?pt=128119500&ct=github-node&mt=8"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" height="40"></a>
+<a href="https://dualityvpn.io/download?utm_source=github&utm_medium=readme&utm_campaign=open-source&utm_content=node"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"></a>
 
-[Website](https://dualityvpn.io) ·
-[App Store](https://apps.apple.com/app/id6752567973) ·
-[Google Play](https://dualityvpn.io/download)
+[Website](https://dualityvpn.io/?utm_source=github&utm_medium=readme&utm_campaign=open-source&utm_content=node) ·
+[App Store](https://apps.apple.com/app/apple-store/id6752567973?pt=128119500&ct=github-node&mt=8) ·
+[Google Play](https://dualityvpn.io/download?utm_source=github&utm_medium=readme&utm_campaign=open-source&utm_content=node)
 
 [Backend](https://github.com/dualityvpn/backend) ·
 [Site](https://github.com/dualityvpn/site) ·
