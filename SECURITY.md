@@ -37,8 +37,8 @@ Examples of what to report, shown on a node you built from this repository:
 - making the byte counters of a user count less than the user sent, or charge one user's traffic
   to another;
 - a log line, on the node, that records an address a user connects from or to, or a DNS query,
-  despite the settings listed in the README's
-  [Privacy and security facts](README.md#privacy-and-security-facts).
+  despite the settings listed in
+  [Privacy and security facts](https://github.com/dualityvpn/node/wiki/Privacy-and-Security-Facts).
 
 ## Known limits
 

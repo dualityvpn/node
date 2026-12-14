@@ -130,9 +130,10 @@ cp /opt/vpn-node/nginx-https.conf /etc/nginx/conf.d/node1.example.com.conf
 nginx -t && systemctl reload nginx
 ```
 
-To grant and revoke access and read the counters, see [Gateway API](../../README.md#gateway-api)
-and [Run](../../README.md#run) in the repository README; `api_base_url` is `https://DOMAIN/API_PATH`
-there. A client connects with Trojan over WebSocket and TLS to the domain on port 443, path
+To grant and revoke access and read the counters, see
+[Gateway API](https://github.com/dualityvpn/node/wiki/Gateway-API) in the wiki; `api_base_url` is
+`https://DOMAIN/API_PATH` there. To register the node with the Duality VPN backend, see
+[Pairing with the backend](https://github.com/dualityvpn/node/wiki/Pairing-with-the-Backend). A client connects with Trojan over WebSocket and TLS to the domain on port 443, path
 `terraform output -raw ws_path`.
 
 ## Accounts and SSH with Ansible
