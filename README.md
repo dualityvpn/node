@@ -73,7 +73,7 @@ The documentation is in the [wiki](https://github.com/dualityvpn/node/wiki):
 - [Built on](https://github.com/dualityvpn/node/wiki/Built-On): components and their licences
 - [Privacy and security facts](https://github.com/dualityvpn/node/wiki/Privacy-and-Security-Facts): what a node records
 
-What counts as a vulnerability and how to report one: [SECURITY.md](SECURITY.md).
+What counts as a vulnerability and how to report one: [SECURITY.md](.github/SECURITY.md).
 
 ## Other repositories
 
