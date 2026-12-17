@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/dualityvpn/node/internal/httpjson"
 	"github.com/dualityvpn/node/internal/xray"
 )
 
@@ -43,7 +44,7 @@ func (h *handler) queryStats(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusOK, queryStatsResponse{Stats: stats})
+	httpjson.Write(w, http.StatusOK, queryStatsResponse{Stats: stats})
 }
 
 // combinedStats handles GET /api/v1/stats/combined?inbound=&reset=. It returns the traffic of
@@ -67,7 +68,7 @@ func (h *handler) combinedStats(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusOK, combinedStatsResponse{
+	httpjson.Write(w, http.StatusOK, combinedStatsResponse{
 		Inbound: sumTraffic(inboundStats),
 		Users:   trafficByUser(userStats),
 	})

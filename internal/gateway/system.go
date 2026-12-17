@@ -12,6 +12,8 @@ import (
 	"os/exec"
 	"strings"
 	"time"
+
+	"github.com/dualityvpn/node/internal/httpjson"
 )
 
 const (
@@ -92,8 +94,8 @@ func (h *handler) restart(w http.ResponseWriter, r *http.Request) {
 
 	if err := h.restarter.Restart(ctx); err != nil {
 		h.logger.ErrorContext(ctx, "restart failed", "error", err)
-		writeError(w, http.StatusBadRequest, "the services could not be restarted")
+		httpjson.Error(w, http.StatusBadRequest, "the services could not be restarted")
 		return
 	}
-	writeJSON(w, http.StatusCreated, nil)
+	httpjson.Write(w, http.StatusCreated, nil)
 }

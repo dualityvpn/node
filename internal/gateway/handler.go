@@ -6,10 +6,10 @@ package gateway
 
 import (
 	"context"
-	"encoding/json"
 	"log/slog"
 	"net/http"
 
+	"github.com/dualityvpn/node/internal/httpjson"
 	"github.com/dualityvpn/node/internal/xray"
 )
 
@@ -56,28 +56,12 @@ func NewHandler(api XrayAPI, clients ClientStore, restarter Restarter, logger *s
 }
 
 func (h *handler) health(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]string{"status": "healthy"})
-}
-
-// apiError is the body of every error response.
-type apiError struct {
-	Code    int    `json:"code"`
-	Message string `json:"message"`
+	httpjson.Write(w, http.StatusOK, map[string]string{"status": "healthy"})
 }
 
 // fail answers 500 with a short message and keeps the cause in the log: the cause can name
 // files and addresses of the node, which the caller has no use for.
 func (h *handler) fail(w http.ResponseWriter, r *http.Request, action string, err error) {
 	h.logger.ErrorContext(r.Context(), "request failed", "action", action, "error", err)
-	writeError(w, http.StatusInternalServerError, "could not "+action)
-}
-
-func writeError(w http.ResponseWriter, status int, message string) {
-	writeJSON(w, status, apiError{Code: status, Message: message})
-}
-
-func writeJSON(w http.ResponseWriter, status int, body any) {
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(body)
+	httpjson.Error(w, http.StatusInternalServerError, "could not "+action)
 }

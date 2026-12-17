@@ -1,0 +1,31 @@
+# The DNS leak test service (cmd/dnsleak). deploy/dnsleak/README.md has the DNS records,
+# ports and steps; ${...} values are filled in for the server.
+
+# The zone the parent zone delegates to this server, and the name it delegates it to.
+zone: "leak.${domain}"
+nameservers:
+  - "ns-leak.${domain}"
+hostmaster: "hostmaster.${domain}"
+
+dns:
+  # The server's public address. ":53" collides with the systemd-resolved stub on 127.0.0.53.
+  listen: "${public_ipv4}:53"
+
+http:
+  # nginx terminates TLS in front of it (dnsleak-nginx.conf).
+  address: "127.0.0.1"
+  port: "8053"
+  # The site and its mirrors: the pages allowed to read the results.
+  allowed_origins:
+    - "https://${domain}"
+
+tests:
+  ttl: 5m
+  probes: 6
+  max_active: 50000
+  max_resolvers: 32
+
+# DB-IP Lite (CC BY 4.0), the files of the backend's deps/downloads.lock.
+geoip:
+  country: "/opt/dnsleak/geoip/dbip-country-lite.mmdb"
+  asn: "/opt/dnsleak/geoip/dbip-asn-lite.mmdb"

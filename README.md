@@ -60,6 +60,20 @@ go test -race ./...
 To put it on a server, see [Deploying a node](https://github.com/dualityvpn/node/wiki/Deploying-a-Node), or
 [`examples/digitalocean/`](examples/digitalocean) for Terraform that builds one droplet.
 
+## DNS leak test service
+
+`cmd/dnsleak` is a separate program, not part of a node: the server side of the site's DNS leak
+test. It is an authoritative name server for a delegated zone that notes which resolvers look up a
+test's names, and a small HTTP API that starts a test and returns those resolvers with their
+country and network. Tests live in memory for five minutes; nothing is written to disk or logged
+but hourly totals.
+
+```
+go build -o dnsleak ./cmd/dnsleak
+```
+
+DNS records, ports, configuration and the systemd and nginx files: [`deploy/dnsleak/`](deploy/dnsleak/README.md).
+
 ## Documentation
 
 The documentation is in the [wiki](https://github.com/dualityvpn/node/wiki):
