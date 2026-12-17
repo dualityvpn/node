@@ -14,6 +14,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/dualityvpn/node/internal/httpjson"
 	"github.com/dualityvpn/node/internal/xray"
 )
 
@@ -129,7 +130,7 @@ func TestRemoveUser(t *testing.T) {
 	if got.Code != http.StatusNotFound {
 		t.Fatalf("removing an unknown user: status %d, want 404", got.Code)
 	}
-	var failure apiError
+	var failure httpjson.ErrorBody
 	if err := json.Unmarshal(got.Body.Bytes(), &failure); err != nil || failure.Code != http.StatusNotFound {
 		t.Errorf("error body %s", got.Body)
 	}

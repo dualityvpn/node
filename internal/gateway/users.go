@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"regexp"
 
+	"github.com/dualityvpn/node/internal/httpjson"
 	"github.com/dualityvpn/node/internal/xray"
 )
 
@@ -33,11 +34,11 @@ func decodeUserRequest(w http.ResponseWriter, r *http.Request) (userRequest, boo
 	var request userRequest
 	body := http.MaxBytesReader(w, r.Body, maxBodyBytes)
 	if err := json.NewDecoder(body).Decode(&request); err != nil {
-		writeError(w, http.StatusBadRequest, "invalid request body")
+		httpjson.Error(w, http.StatusBadRequest, "invalid request body")
 		return request, false
 	}
 	if !namePattern.MatchString(request.ID) || !namePattern.MatchString(request.InboundTag) {
-		writeError(w, http.StatusBadRequest, "invalid email or inboundTag")
+		httpjson.Error(w, http.StatusBadRequest, "invalid email or inboundTag")
 		return request, false
 	}
 	return request, true
@@ -51,13 +52,13 @@ func (h *handler) addUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if request.Password == "" || len(request.Password) > maxPasswordLength {
-		writeError(w, http.StatusBadRequest, "invalid password")
+		httpjson.Error(w, http.StatusBadRequest, "invalid password")
 		return
 	}
 
 	err := h.clients.Add(xray.Client{ID: request.ID, Password: request.Password})
 	if errors.Is(err, xray.ErrClientExists) {
-		writeError(w, http.StatusBadRequest, "the user already exists")
+		httpjson.Error(w, http.StatusBadRequest, "the user already exists")
 		return
 	}
 	if err != nil {
@@ -74,7 +75,7 @@ func (h *handler) addUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusCreated, nil)
+	httpjson.Write(w, http.StatusCreated, nil)
 }
 
 // removeUser handles DELETE /api/v1/users/. A user the node does not know gives 404. If Xray
@@ -87,7 +88,7 @@ func (h *handler) removeUser(w http.ResponseWriter, r *http.Request) {
 
 	removed, err := h.clients.Remove(request.ID)
 	if errors.Is(err, xray.ErrClientNotFound) {
-		writeError(w, http.StatusNotFound, "the user does not exist")
+		httpjson.Error(w, http.StatusNotFound, "the user does not exist")
 		return
 	}
 	if err != nil {
