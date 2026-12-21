@@ -48,6 +48,7 @@ locals {
     node_repository     = var.node_repository
     node_ref            = var.node_ref
     go_toolchain        = var.go_toolchain
+    xray_version        = var.xray_version
   })
 }
 

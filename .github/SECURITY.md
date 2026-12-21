@@ -74,8 +74,8 @@ These are how the code and configuration work today. Please do not report them a
   pick a routing rule (`sniffing` with `routeOnly`). Nothing is written.
 - **Xray's error log** is on at level `error`; where it goes depends on how Xray is run.
 - **The example deployment** has not been run end to end. Its Terraform state, the droplet's user
-  data (`/var/lib/cloud/instance/`) and the droplet metadata hold the API password; the Xray
-  installer it runs takes the latest Xray release, not a pinned one.
+  data (`/var/lib/cloud/instance/`) and the droplet metadata hold the API password. The Xray
+  installer it runs installs the release named in `xray_version`.
 
 ## Out of scope
 
