@@ -171,3 +171,57 @@ func TestOpenClientFileWithoutFile(t *testing.T) {
 		t.Fatalf("a missing file must give an empty list, got %v", err)
 	}
 }
+
+// A node may carry more inbounds than the Trojan one. Saving the client list must leave them
+// as they are, settings included.
+func TestClientFileKeepsOtherInbounds(t *testing.T) {
+	other := map[string]any{
+		"protocol": "vless",
+		"tag":      "other",
+		"settings": map[string]any{"clients": []any{map[string]any{"id": "other-id"}}, "decryption": "none"},
+		"streamSettings": map[string]any{
+			"network":         "xhttp",
+			"security":        "reality",
+			"xhttpSettings":   map[string]any{"path": "/placeholder"},
+			"realitySettings": map[string]any{"target": "placeholder.example:443"},
+		},
+	}
+	config := map[string]any{
+		"inbounds": []any{
+			other,
+			map[string]any{"protocol": "trojan", "tag": "inbound", "settings": map[string]any{"clients": []any{}}},
+		},
+	}
+	data, err := json.Marshal(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "config.json")
+	if err := os.WriteFile(path, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	file, err := OpenClientFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := file.Add(Client{ID: "new", Password: "pw"}); err != nil {
+		t.Fatal(err)
+	}
+
+	data, err = os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var saved struct {
+		Inbounds []map[string]any `json:"inbounds"`
+	}
+	if err := json.Unmarshal(data, &saved); err != nil {
+		t.Fatal(err)
+	}
+	want, _ := json.Marshal(other)
+	got, _ := json.Marshal(saved.Inbounds[0])
+	if string(got) != string(want) {
+		t.Fatalf("the other inbound changed:\n got %s\nwant %s", got, want)
+	}
+}
