@@ -86,6 +86,8 @@ The documentation is in the [wiki](https://github.com/dualityvpn/node/wiki):
 - [Build and tests](https://github.com/dualityvpn/node/wiki/Build-and-Tests)
 - [Built on](https://github.com/dualityvpn/node/wiki/Built-On): components and their licences
 - [Privacy and security facts](https://github.com/dualityvpn/node/wiki/Privacy-and-Security-Facts): what a node records
+- [Xray-core on a node](docs/xray-core.md): the release a node runs, upgrade notes, rollout and rollback
+- [Local end-to-end check](scripts/e2e/README.md): a node on loopback against the Xray-core versions of the apps
 
 What counts as a vulnerability and how to report one: [SECURITY.md](.github/SECURITY.md).
 
