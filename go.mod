@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/miekg/dns v1.1.73
 	github.com/oschwald/maxminddb-golang/v2 v2.10.0
-	github.com/xtls/xray-core v1.260327.1-0.20261130155309-919d0ae8eb54
+	github.com/xtls/xray-core v1.260327.1-0.20261109052709-676eaf66f8f0
 	google.golang.org/grpc v1.85.0
 	gopkg.in/yaml.v3 v3.0.1
 )

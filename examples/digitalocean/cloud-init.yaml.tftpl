@@ -46,8 +46,8 @@ runcmd:
   - echo "${basic_auth_password}" | htpasswd -ci /etc/nginx/.htpasswd admin
   - chown www-data:www-data /etc/nginx/.htpasswd
   - chmod 640 /etc/nginx/.htpasswd
-  # Xray, with the installer pinned to a commit
-  - bash -c "$(curl -fsSL https://raw.githubusercontent.com/XTLS/Xray-install/31d07cc8e084c16f0fa1555436127fb4b48f8aa8/install-release.sh)" @ install -u xray
+  # Xray at a fixed release, with the installer pinned to a commit
+  - bash -c "$(curl -fsSL https://raw.githubusercontent.com/XTLS/Xray-install/31d07cc8e084c16f0fa1555436127fb4b48f8aa8/install-release.sh)" @ install -u xray --version ${xray_version}
   # The gateway, built from the node repository at a fixed ref. The Go toolchain named here is
   # downloaded by the go command and checked against the Go checksum database; the modules are
   # checked against go.sum. runcmd is one shell script: the subshell keeps cd and the variables

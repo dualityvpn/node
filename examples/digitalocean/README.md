@@ -39,9 +39,8 @@ At the first boot, cloud-init on the droplet:
 4. starts nginx on HTTP, gets a Let's Encrypt certificate for the domain (webroot, retried for
    about five minutes), then switches to the HTTPS site;
 5. writes the API password to `/etc/nginx/.htpasswd` (user `admin`);
-6. installs Xray with the upstream installer, pinned to a commit of
-   [XTLS/Xray-install](https://github.com/XTLS/Xray-install); the installer takes the latest Xray
-   release;
+6. installs the Xray release named in `xray_version` with the upstream installer, pinned to a
+   commit of [XTLS/Xray-install](https://github.com/XTLS/Xray-install);
 7. builds the gateway from this repository at `node_ref` (see below) into `/opt/vpn-node/`;
 8. starts `xray`, `vpn-node` and `vpn-node-restart.path`. Certificate renewal runs from the
    `certbot.timer` of the Ubuntu package, and `deploy/certbot/reload-services.sh` reloads nginx

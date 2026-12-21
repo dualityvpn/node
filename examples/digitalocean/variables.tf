@@ -52,6 +52,12 @@ variable "node_repository" {
   default     = "https://github.com/dualityvpn/node"
 }
 
+variable "xray_version" {
+  description = "Xray-core release the server installs, as tagged in XTLS/Xray-core. Keep it at the release go.mod pins (scripts/e2e checks that pair)."
+  type        = string
+  default     = "v26.11.9"
+}
+
 variable "go_toolchain" {
   description = "Go toolchain the server builds with: at least the go line of go.mod. The go command downloads it and checks it against the Go checksum database."
   type        = string
